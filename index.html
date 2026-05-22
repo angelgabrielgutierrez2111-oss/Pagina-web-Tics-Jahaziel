@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TIC's – Evidencias de Aprendizaje por Semestre</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Variables ── */
+    :root {
+      --bg: #faf7f2;
+      --cream: #f2ece0;
+      --card: #fffdf9;
+      --ink: #1e1a14;
+      --muted: #6b6356;
+      --accent: #7c4f1e;
+      --accent2: #b07d3f;
+      --accent3: #d4a85a;
+      --leaf: #3d6b4f;
+      --leaf-light: #e8f2ec;
+      --divider: #e0d8cc;
+      --radius: 4px;
+      --radius-lg: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background-color: var(--ink);
+      color: #faf7f2;
+      padding: 64px 24px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent3) 50%, var(--leaf) 100%);
+    }
+
+    .header-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent3);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #faf7f2;
+      max-width: 700px;
+      margin: 0 auto 18px;
+    }
+
+    header h1 em {
+      font-style: italic;
+      color: var(--accent3);
+    }
+
+    header p.subtitle {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #b8a98e;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .header-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 280px;
+      margin: 30px auto 0;
+    }
+    .header-rule span { flex:1; height: 1px; background: #3a3528; }
+    .header-rule i { font-style: normal; font-size: 0.65rem; letter-spacing: 0.2em; color: #6b5e45; text-transform: uppercase; white-space: nowrap; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 70px 20px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    /* ── SEMESTER SECTION ── */
+    .semester {
+      display: grid;
+      gap: 0;
+    }
+
+    .semester-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .semester-label .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: var(--divider);
+      line-height: 1;
+      min-width: 60px;
+    }
+
+    .semester-label .info { border-left: 2px solid var(--accent); padding-left: 16px; }
+
+    .semester-label .info span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .semester-label .info h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* 4-card grid for 4th semester */
+    .cards-grid.quad {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--accent2);
+      box-shadow: 0 8px 32px rgba(124, 79, 30, 0.10);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #e8dece 0%, #d4c5ae 100%);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .card-content {
+      padding: 20px 22px 24px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      background: var(--leaf-light);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card-content h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card-content p {
+      font-size: 0.88rem;
+      line-height: 1.78;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── HORIZONTAL RULE BETWEEN SEMESTERS ── */
+    .sep {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--divider) 20%, var(--divider) 80%, transparent);
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .cards-grid, .cards-grid.quad { grid-template-columns: 1fr; }
+      .card img { height: 160px; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: #6b5e45;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    footer strong { color: var(--accent3); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ CABECERA ════════════════════ -->
+<header>
+  <div class="header-eyebrow">Carrera Técnica &nbsp;·&nbsp; Plan de Estudios</div>
+  <h1>Evidencias de <em>Aprendizaje</em><br>en Tecnologías TIC's</h1>
+  <p class="subtitle">
+    Registro semestral de los submódulos cursados, sus contenidos
+    temáticos y las evidencias generadas a lo largo de la formación técnica.
+    Jahaziel Alberto Escobar Martinez
+  </p>
+  <div class="header-rule">
+    <span></span>
+    <i>Tercer al Sexto Semestre</i>
+    <span></span>
+  </div>
+</header>
+
+<!-- ════════════════════ CONTENIDO ════════════════════ -->
+<main>
+
+  <!-- ══════════ TERCER SEMESTRE ══════════ -->
+  <div class="semester">
+    <div class="semester-label">
+      <div class="num">03</div>
+      <div class="info">
+        <span>Tercer Semestre</span>
+        <h2>Gestión de archivo de texto &amp; Hoja de cálculo</h2>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo I</div>
+          <h3>Gestión de archivo de texto</h3>
+          <p>
+            El alumno aprende a producir documentos escritos con estructura
+            formal: uso de estilos, secciones, tablas de contenido automáticas
+            y combinación de correspondencia. El objetivo es que los textos
+            generados cumplan con criterios de presentación propios del ámbito
+            académico y laboral, integrando normas de redacción y ortografía.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo II</div>
+          <h3>Hoja de cálculo</h3>
+          <p>
+            A través del uso de software de hoja de cálculo, el estudiante
+            construye modelos para organizar, calcular y visualizar datos.
+            Se enfatiza el uso de funciones (SUM, IF, VLOOKUP), la creación
+            de gráficas y tablas dinámicas, y la interpretación de resultados
+            en contextos de gestión administrativa y escolar.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sep"/>
+
+  <!-- ══════════ CUARTO SEMESTRE — 4 FOTOS, SIN VIDEO ══════════ -->
+  <div class="semester">
+    <div class="semester-label">
+      <div class="num">04</div>
+      <div class="info">
+        <span>Cuarto Semestre</span>
+        <h2>Comunidades virtuales &amp; Mantenimiento y redes de cómputo</h2>
+      </div>
+    </div>
+
+    <div class="cards-grid quad">
+
+      <div class="card">
+        <img src="ima3.jfif" alt="Comunidades virtuales – imagen 1"/>
+        <div class="card-content">
+          <div class="card-tag">Submódulo I · Foto 1</div>
+          <h3>Entornos de colaboración en línea</h3>
+          <p>
+            Se exploran plataformas digitales que permiten la comunicación y
+            el trabajo colectivo a distancia: foros, wikis, videoconferencias
+            y sistemas de gestión del aprendizaje. El alumno comprende las
+            normas de convivencia digital y la importancia de la identidad
+            en línea responsable.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="ima1.jfif" alt="Comunidades virtuales – imagen 2"/>
+        <div class="card-content">
+          <div class="card-tag">Submódulo I · Foto 2</div>
+          <h3>Redes sociales y comunidades de práctica</h3>
+          <p>
+            El estudiante analiza la estructura y dinámica de las comunidades
+            virtuales de práctica, distinguiendo entre redes sociales de uso
+            personal y plataformas profesionales o educativas. Se evalúa el
+            impacto de estas comunidades en el aprendizaje colaborativo
+            y en la construcción del conocimiento colectivo.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="ima2.jfif" alt="Redes de cómputo – imagen 3"/>
+        <div class="card-content">
+          <div class="card-tag">Submódulo II · Foto 3</div>
+          <h3>Mantenimiento preventivo y correctivo</h3>
+          <p>
+            Se abordan los procedimientos para el mantenimiento de equipos de
+            cómputo: limpieza física, revisión de componentes, actualización
+            de controladores y diagnóstico de fallas. El alumno practica la
+            documentación de intervenciones técnicas siguiendo protocolos
+            de seguridad eléctrica y manejo de hardware.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="ima4.jfif" alt="Redes de cómputo – imagen 4"/>
+        <div class="card-content">
+          <div class="card-tag">Submódulo II · Foto 4</div>
+          <h3>Instalación y configuración de redes LAN</h3>
+          <p>
+            El estudiante aprende a diseñar e instalar redes de área local,
+            incluyendo el crimpado de cables, la configuración básica de
+            switches y routers, y la asignación de direcciones IP. Se
+            estudian las topologías más comunes y los protocolos que
+            garantizan la conectividad en entornos de trabajo pequeños.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sep"/>
+
+  <!-- ══════════ QUINTO SEMESTRE ══════════ -->
+  <div class="semester">
+    <div class="semester-label">
+      <div class="num">05</div>
+      <div class="info">
+        <span>Quinto Semestre</span>
+        <h2>Sistemas de información &amp; Programación</h2>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo I</div>
+          <h3>Sistemas de información</h3>
+          <p>
+            Se estudia cómo las organizaciones capturan, procesan y distribuyen
+            información para apoyar sus operaciones y decisiones. El alumno
+            identifica los distintos tipos de sistemas (transaccionales, gerenciales
+            y de apoyo a la decisión), evalúa su pertinencia en diferentes
+            contextos y analiza los riesgos asociados a la seguridad de los datos.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo II</div>
+          <h3>Programación</h3>
+          <p>
+            El estudiante desarrolla pensamiento lógico-computacional mediante
+            la creación de algoritmos y su implementación en un lenguaje de
+            programación. Se trabajan estructuras de control, funciones,
+            arreglos y manejo básico de archivos, con énfasis en la depuración
+            del código y la documentación clara de los programas producidos.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sep"/>
+
+  <!-- ══════════ SEXTO SEMESTRE ══════════ -->
+  <div class="semester">
+    <div class="semester-label">
+      <div class="num">06</div>
+      <div class="info">
+        <span>Sexto Semestre</span>
+        <h2>Páginas web &amp; Diseño digital</h2>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo I</div>
+          <h3>Páginas web</h3>
+          <p>
+            El alumno construye sitios web aplicando HTML5 semántico, CSS3 y
+            fundamentos de JavaScript. Se cubren temas de maquetación responsiva,
+            accesibilidad, estructura de la información y buenas prácticas de
+            código. El resultado es un portafolio de proyectos web funcionales
+            adaptados a diferentes dispositivos y resoluciones de pantalla.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-tag">Submódulo II</div>
+          <h3>Diseño digital</h3>
+          <p>
+            Con herramientas de edición gráfica vectorial y de mapa de bits,
+            el estudiante crea piezas visuales para medios digitales: logotipos,
+            infografías, banners y materiales educativos. Se trabajan los
+            principios de composición, teoría del color, tipografía y
+            exportación optimizada de recursos para su uso en web y redes sociales.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ════════════════════ PIE DE PÁGINA ════════════════════ -->
+<footer>
+  <p>
+    <strong>TIC's – Tecnologías de la Información y Comunicación</strong>
+    &nbsp;·&nbsp; Evidencias de Aprendizaje &nbsp;·&nbsp; Tercer a Sexto Semestre
+  </p>
+</footer>
+
+</body>
+</html>
